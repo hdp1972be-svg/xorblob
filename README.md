@@ -1,6 +1,6 @@
 # xorblob
 
-A small, portable C utility that converts a file into a same-size XOR-obfuscated
+A small, portable static C utility (unix/win) that converts a file into a same-size XOR 
 blob using the file's final byte as the one-byte XOR key.
 
 ## Format
@@ -16,9 +16,9 @@ the input. Empty input files are rejected.
 ## Usage
 
 ```sh
-./xorblob encode archive.rar archive.blob
-./xorblob decode archive.blob recovered.rar
-cmp archive.rar recovered.rar
+./xorblob encode archive.somefile otherfile.xorred
+./xorblob decode otherfile.xorred recovered.somefile
+cmp archive.somefile recovered.somefile
 ```
 
 The input and output should be different files. Do not use the same path for
@@ -51,8 +51,3 @@ the appropriate macOS SDK. A normal Linux GCC/Clang installation cannot by
 itself produce a working macOS binary. macOS binaries are generally not
 fully statically linked against the system runtime; build a normal macOS
 executable with the required system libraries.
-
-## Notes
-
-This is obfuscation, not cryptographic encryption. It is intended to obscure
-file signatures from casual inspection, not to protect confidential data.
